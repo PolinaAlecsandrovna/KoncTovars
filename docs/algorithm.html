@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Алгоритм Модуль 2</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm 10mm; }
+  body { margin: 0; font-family: Calibri, Arial, sans-serif; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 2mm; }
+  .sub { text-align: center; font-size: 10pt; color: #444; margin-bottom: 4mm; }
+  svg { width: 100%; height: auto; }
+  .b  { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+  .b2 { fill: #fafafa; stroke: #000000; stroke-width: 1.6; }
+  .t  { font-size: 14px; fill: #000; text-anchor: middle; font-family: Calibri, Arial, sans-serif; }
+  .l  { font-size: 13px; fill: #000; font-family: Calibri, Arial, sans-serif; }
+  .a  { stroke: #000000; stroke-width: 1.5; fill: none; }
+</style>
+</head>
+<body>
+<h1>Алгоритм работы приложения «КанцМир» (модуль 2)</h1>
+<div class="sub">Блок-схема по ГОСТ 19.701-90</div>
+
+<svg viewBox="0 0 960 1240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Начало -->
+  <ellipse class="b" cx="450" cy="55" rx="75" ry="27"/>
+  <text class="t" x="450" y="61">Начало</text>
+
+  <!-- 2. Окно авторизации -->
+  <rect class="b" x="280" y="110" width="340" height="50"/>
+  <text class="t" x="450" y="141">Открыть окно авторизации</text>
+
+  <!-- 3. Ввод логина и пароля -->
+  <polygon class="b" points="320,195 610,195 590,245 300,245"/>
+  <text class="t" x="455" y="226">Ввод логина и пароля</text>
+
+  <!-- 4. Гость? -->
+  <polygon class="b" points="450,280 560,330 450,380 340,330"/>
+  <text class="t" x="450" y="336">Вход как гость?</text>
+
+  <!-- 5. Поиск в БД -->
+  <rect class="b" x="280" y="415" width="340" height="60"/>
+  <text class="t" x="450" y="440">Поиск пользователя в БД</text>
+  <text class="t" x="450" y="460">по логину и паролю</text>
+
+  <!-- 6. Найден? -->
+  <polygon class="b" points="450,510 560,560 450,610 340,560"/>
+  <text class="t" x="450" y="566">Пользователь найден?</text>
+
+  <!-- 7. Открыть список -->
+  <rect class="b" x="280" y="650" width="340" height="60"/>
+  <text class="t" x="450" y="675">Открыть окно «Список товаров»,</text>
+  <text class="t" x="450" y="695">вывести ФИО пользователя</text>
+
+  <!-- 8. Запрос товаров -->
+  <rect class="b" x="280" y="745" width="340" height="60"/>
+  <text class="t" x="450" y="770">Запрос товаров из БД:</text>
+  <text class="t" x="450" y="790">категория, производитель, поставщик, единица</text>
+
+  <!-- 9. Расчёт -->
+  <rect class="b" x="280" y="840" width="340" height="60"/>
+  <text class="t" x="450" y="865">Расчёт итоговой цены</text>
+  <text class="t" x="450" y="885">и признаков подсветки строк</text>
+
+  <!-- 10. Вывод списка -->
+  <polygon class="b" points="320,935 610,935 590,985 300,985"/>
+  <text class="t" x="455" y="966">Вывод списка товаров</text>
+
+  <!-- 11. Выход? -->
+  <polygon class="b" points="450,1020 560,1070 450,1120 340,1070"/>
+  <text class="t" x="450" y="1076">Нажата «Выход»?</text>
+
+  <!-- 12. Конец -->
+  <ellipse class="b" cx="450" cy="1185" rx="75" ry="27"/>
+  <text class="t" x="450" y="1191">Конец</text>
+
+  <!-- Ошибка -->
+  <rect class="b" x="70" y="535" width="180" height="50"/>
+  <text class="t" x="160" y="558">Вывод сообщения</text>
+  <text class="t" x="160" y="574">об ошибке</text>
+
+  <!-- Стрелки основного потока -->
+  <line class="a" x1="450" y1="82"  x2="450" y2="108" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="160" x2="450" y2="193" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="245" x2="450" y2="278" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="380" x2="450" y2="413" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="475" x2="450" y2="508" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="610" x2="450" y2="648" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="710" x2="450" y2="743" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="805" x2="450" y2="838" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="900" x2="450" y2="933" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="985" x2="450" y2="1018" marker-end="url(#ar)"/>
+  <line class="a" x1="450" y1="1120" x2="450" y2="1156" marker-end="url(#ar)"/>
+
+  <!-- Нет у гостя -->
+  <text class="l" x="462" y="404">Нет</text>
+
+  <!-- Да: гость -> список товаров -->
+  <polyline class="a" points="560,330 740,330 740,680 622,680" marker-end="url(#ar)"/>
+  <text class="l" x="572" y="322">Да</text>
+
+  <!-- Нет: не найден -> ошибка -->
+  <line class="a" x1="340" y1="560" x2="252" y2="560" marker-end="url(#ar)"/>
+  <text class="l" x="300" y="550">Нет</text>
+  <text class="l" x="452" y="632">Да</text>
+
+  <!-- Возврат после ошибки к вводу -->
+  <polyline class="a" points="160,535 160,210 314,210" marker-end="url(#ar)"/>
+
+  <!-- Да: выход -> окно авторизации -->
+  <polyline class="a" points="340,1070 40,1070 40,135 278,135" marker-end="url(#ar)"/>
+  <text class="l" x="300" y="1060">Да</text>
+  <text class="l" x="462" y="1146">Нет</text>
+</svg>
+</body>
+</html>
