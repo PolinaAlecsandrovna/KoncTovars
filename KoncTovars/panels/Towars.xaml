@@ -5,13 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Список товаров — ООО «КанцМир»"
-        Height="700" Width="1000"
+        Height="720" Width="1000"
         WindowStartupLocation="CenterScreen"
         FontFamily="Calibri"
         Background="White"
         Icon="/image/icon.ico">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
@@ -23,10 +24,15 @@
                         Background="White" Foreground="#B8860B"
                         BorderBrush="White"
                         Click="Exit_Click"/>
+
+                <Button x:Name="OrdersButton" Content="Заказы" Width="90" Height="28"
+                        DockPanel.Dock="Left" Margin="8,0,0,0"
+                        Background="White" Foreground="#B8860B" BorderBrush="White"
+                        Click="Orders_Click" Visibility="Collapsed"/>
                 <TextBlock Text="Список товаров"
-                           DockPanel.Dock="Top"
-                           Margin="16,0,0,0"
-                           FontSize="18" FontWeight="Bold" Foreground="White" Width="126"/>
+                           DockPanel.Dock="Left"
+                           Margin="16,0,0,0" VerticalAlignment="Center"
+                           FontSize="18" FontWeight="Bold" Foreground="White"/>
                 <TextBlock x:Name="UserText"
                            DockPanel.Dock="Right"
                            Margin="0,0,18,0"
@@ -35,18 +41,50 @@
             </DockPanel>
         </Border>
 
-        <ListBox x:Name="Towars_ListBox" Grid.Row="1" Margin="12"
+        <StackPanel x:Name="FilterPanel" Grid.Row="1"
+                    Orientation="Horizontal" Margin="12,10,12,0">
+            <TextBox x:Name="SearchBox" Width="200" Height="28"
+                     VerticalContentAlignment="Center"
+                     TextChanged="Filters_Changed"
+                     ToolTip="Поиск по названию, описанию, категории, производителю, поставщику"/>
+
+            <ComboBox x:Name="ManufacturerBox" Width="180" Height="28" Margin="8,0,0,0"
+                      SelectionChanged="Filters_Changed"/>
+
+            <ComboBox x:Name="SortBox" Width="170" Height="28" Margin="8,0,0,0"
+                      SelectionChanged="Filters_Changed"/>
+
+            <Button x:Name="AddButton" Content="Добавить товар"
+                    Width="140" Height="28" Margin="12,0,0,0"
+                    Background="#B8860B" Foreground="White" BorderBrush="#B8860B"
+                    Click="Add_Click"/>
+
+            <Button x:Name="DeleteButton" Content="Удалить"
+                    Width="90" Height="28" Margin="8,0,0,0"
+                    Background="White" Foreground="#B8860B" BorderBrush="#DAA520"
+                    Click="Delete_Click"/>
+        </StackPanel>
+
+        <ListBox x:Name="Towars_ListBox" Grid.Row="2" Margin="12"
                  BorderBrush="#DAA520">
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <ContentPresenter HorizontalAlignment="Stretch"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
                 </Style>
             </ListBox.ItemContainerStyle>
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="#DAA520" BorderThickness="1"
-                            Padding="10" Margin="0,0,0,6">
+                            Padding="10" Margin="0,0,0,6"
+                            MouseLeftButtonDown="Card_MouseDown">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Setter Property="Background" Value="White"/>
@@ -56,6 +94,10 @@
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
                                         <Setter Property="Background" Value="#ADD8E6"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                 Value="True">
+                                        <Setter Property="BorderThickness" Value="3"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>

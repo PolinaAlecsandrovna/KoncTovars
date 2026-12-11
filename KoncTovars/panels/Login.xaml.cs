@@ -4,9 +4,6 @@ using System.Windows;
 
 namespace KoncTovars.panels
 {
-    /// <summary>
-    /// Окно авторизации: вход по логину и паролю из БД или режим гостя.
-    /// </summary>
     public partial class Login : Window
     {
         public Login()

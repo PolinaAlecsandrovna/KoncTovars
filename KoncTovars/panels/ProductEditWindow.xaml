@@ -1,0 +1,90 @@
+<Window x:Class="KoncTovars.panels.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Товар"
+        Height="790" Width="780"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Calibri"
+        Background="White"
+        Icon="/image/icon.ico">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+<StackPanel Grid.Column="0">
+            <Border Width="210" Height="150"
+                    BorderBrush="#B8860B" BorderThickness="1"
+                    Background="#FAFAFA">
+                <Image x:Name="PhotoImage" Stretch="Uniform"/>
+            </Border>
+
+            <Button Content="Загрузить фото" Height="30" Margin="0,10,0,0"
+                    Background="#B8860B" Foreground="White"
+                    BorderBrush="#B8860B"
+                    Click="ChoosePhoto_Click"/>
+
+            <StackPanel x:Name="IdPanel" Margin="0,16,0,0" Visibility="Collapsed">
+                <TextBlock Text="ID товара" Margin="0,0,0,4"/>
+                <TextBox x:Name="IdBox" Height="28" IsReadOnly="True"
+                         Background="#F0F0F0" VerticalContentAlignment="Center"/>
+            </StackPanel>
+
+            <TextBlock Text="Фото сохраняется в папку images приложения, размер — до300×200."
+                       Foreground="Gray" FontSize="11" TextWrapping="Wrap"
+                       Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Column="1" Margin="16,0,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Наименование товара" Margin="0,0,0,4"/>
+                <TextBox x:Name="NameBox" Height="28" Margin="0,0,0,10"
+                         VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Категория товара" Margin="0,0,0,4"/>
+                <ComboBox x:Name="CategoryBox" Height="28" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Описание товара" Margin="0,0,0,4"/>
+                <TextBox x:Name="DescriptionBox" Height="70" Margin="0,0,0,10"
+                         TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"/>
+
+                <TextBlock Text="Производитель" Margin="0,0,0,4"/>
+                <ComboBox x:Name="ManufacturerBox" Height="28" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Поставщик" Margin="0,0,0,4"/>
+                <ComboBox x:Name="SupplierBox" Height="28" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Цена, руб." Margin="0,0,0,4"/>
+                <TextBox x:Name="PriceBox" Height="28" Margin="0,0,0,10"
+                         VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Единица измерения" Margin="0,0,0,4"/>
+                <ComboBox x:Name="UnitBox" Height="28" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Количество на складе" Margin="0,0,0,4"/>
+                <TextBox x:Name="StockBox" Height="28" Margin="0,0,0,10"
+                         VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Действующая скидка, %" Margin="0,0,0,4"/>
+                <TextBox x:Name="DiscountBox" Height="28" Margin="0,0,0,16"
+                         VerticalContentAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Content="Сохранить" Width="140" Height="34"
+                            Background="#B8860B" Foreground="White"
+                            BorderBrush="#B8860B"
+                            Click="Save_Click"/>
+                    <Button Content="Отмена" Width="110" Height="34" Margin="10,0,0,0"
+                            Background="White" Foreground="#B8860B"
+                            BorderBrush="#DAA520"
+                            Click="Cancel_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
